@@ -114,27 +114,72 @@ def generate_launch_description():
         ],
         output='screen')
 
-    # Carrot controller and figure-eight publisher
+    # Carrot controller and pose publisher
     carrot = Node(
         package='arctos_control', executable='carrot_on_a_stick_controller',
-        parameters=[use_sim_time], output='screen')
+        parameters=[use_sim_time, 
+                    {'servo_distance': 0.05,
+                     'hysteresis': 0.15}], 
+                    output='screen')
     
-    figure_eight = Node(
-        package='arctos_control', executable='figure_eight_publisher',
-        parameters=[use_sim_time, {
-            'center': FIGURE_EIGHT_CENTER,
-            'orientation': GRIPPER_DOWN,
-            'half_width': 0.10,
-            'max_speed': 0.04,
-        }],
-        output='screen')
+    # figure_eight = Node(
+    #     package='arctos_control', executable='figure_eight_publisher',
+    #     parameters=[use_sim_time, {
+    #         'center': FIGURE_EIGHT_CENTER,
+    #         'orientation': GRIPPER_DOWN,
+    #         'half_width': 0.10,
+    #         'max_speed': 0.04,
+    #     }],
+    #     output='screen')
+
+    CIRCLE_CENTER = [0.000 - 0.08, -0.308, 0.344]
+    CIRCLE_ORIENTATION = [0.050, 0.0, 0.0, 0.999]
+
+    # Starting info for end-effector:
+    # - Translation: [0.000, -0.308, 0.344]
+    # - Rotation: in Quaternion (xyzw) [0.050, 0.000, 0.000, 0.999]
+    # - Rotation: in RPY (radian) [0.100, 0.000, 0.000]
+    # - Rotation: in RPY (degree) [5.730, 0.000, 0.000]
+
+    '''
+    Starting joint pose info: 
+    name:
+        - jaw1
+        - jaw2
+        - joint1
+        - joint2
+        - joint3
+        - joint4
+        - joint5
+        - joint6
+        position:
+        - 4.841394782780283e-07
+        - 9.759856311846135e-07
+        - 9.247421675445919e-21
+        - 0.3000000000024559
+        - -0.6000000000038695
+        - 1.5471652285144083e-13
+        - 0.7999999999783642
+        - 2.667327612997862e-12
+    '''
+
+    # Default param values in publisher file:
+    circle = Node(
+            package='arctos_control', executable='circle_publisher',
+            parameters=[use_sim_time, {
+                'center': CIRCLE_CENTER,
+                'orientation': CIRCLE_ORIENTATION,
+                'radius': 0.100, 
+                'speed': 0.35,
+                'hold_time': 15.0,
+            }],
+            output='screen')
 
     return LaunchDescription([
         set_gz_path, gz_sim, clock_bridge, rsp, spawn,
         RegisterEventHandler(OnProcessExit(target_action=spawn, on_exit=[jsb])),
         RegisterEventHandler(OnProcessExit(target_action=jsb, on_exit=[arm])),
+        # RegisterEventHandler(OnProcessExit(target_action=arm, on_exit=[move_group])),
         RegisterEventHandler(OnProcessExit(
-            target_action=arm, on_exit=[move_group, servo, carrot, figure_eight])),
-        # RegisterEventHandler(OnProcessExit(
-        #     target_action=arm, on_exit=[move_group, servo])),
+            target_action=arm, on_exit=[move_group, servo, carrot, circle])),
     ])

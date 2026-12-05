@@ -25,6 +25,7 @@ setup(
         'console_scripts': [
             'carrot_on_a_stick_controller = arctos_control.carrot_on_a_stick_controller:main',
             'figure_eight_publisher = arctos_control.figure_eight_publisher:main',
+            'circle_publisher = arctos_control.circle_publisher:main',
         ],
     },
 )
