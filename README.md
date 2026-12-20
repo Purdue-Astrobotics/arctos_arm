@@ -20,6 +20,7 @@ runs inside a Docker container.
 | [arctos_moveit_config](ros2_ws/src/arctos_moveit_config/README.md) | MoveIt 2 configuration: planning groups, kinematics, joint limits, controllers. |
 | [arctos_simulation](ros2_ws/src/arctos_simulation/README.md) | Gazebo simulation driven through ros2_control, connected to MoveIt. |
 | [arctos_control](ros2_ws/src/arctos_control/README.md) | Carrot-on-a-stick pose tracking: plan and execute when far, MoveIt Servo when close. |
+| arctos_launch_files | Should store all the launch files for using Gazebo; all the subsystems should be defined in their own packages though |
 
 ## Requirements
 

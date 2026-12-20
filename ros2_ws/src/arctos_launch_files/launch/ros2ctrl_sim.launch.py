@@ -16,7 +16,9 @@ import yaml
 
 from ament_index_python.packages import get_package_share_directory
 from launch.actions import SetEnvironmentVariable
-share_parent = os.path.dirname(get_package_share_directory('arctos_description'))
+
+share_parent = os.path.dirname(get_package_share_directory('arctos_launch_files'))
+
 set_gz_path = SetEnvironmentVariable(
     'GZ_SIM_RESOURCE_PATH',
     share_parent + os.pathsep + os.environ.get('GZ_SIM_RESOURCE_PATH', ''))
