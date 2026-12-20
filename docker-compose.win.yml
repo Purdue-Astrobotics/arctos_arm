@@ -67,3 +67,8 @@ services:
               capabilities: ["gpu"]
     command: bash
     init: true
+    # Stop making core files, it's annoying:
+    ulimits:
+      core:
+        soft: 0
+        hard: 0
