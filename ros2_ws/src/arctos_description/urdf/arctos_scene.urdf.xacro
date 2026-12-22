@@ -4,7 +4,10 @@
 <!-- Arctos arm mounted on a table, with an AprilTag laid flat in front of the gripper -->
 
 <xacro:include filename="$(find arctos_description)/urdf/arctos_urdf.xacro" />
-<xacro:include filename="$(find arctos_description)/urdf/arctos_gazebo.xacro" />
+
+<!-- Don't use Gazebo's joint controllers, use ones exposed to ros2_control -->
+<!-- <xacro:include filename="$(find arctos_description)/urdf/arctos_gazebo.xacro" /> -->
+
 <xacro:include filename="$(find arctos_description)/urdf/table.urdf.xacro" />
 <xacro:include filename="$(find arctos_description)/urdf/apriltag.urdf.xacro" />
 <xacro:include filename="$(find arctos_description)/urdf/camera.urdf.xacro" />
