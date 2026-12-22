@@ -23,6 +23,10 @@ RUN apt-get update && apt-get install -y \
     sudo \
     usbutils \
     python3-pip \
+    ros-jazzy-moveit-task-constructor-core \
+    ros-jazzy-moveit-task-constructor-capabilities \
+    ros-jazzy-moveit-task-constructor-visualization \
+    ros-jazzy-moveit-task-constructor-demo \    
     && rm -rf /var/lib/apt/lists/*
 
 # YOLO for arctos_cv. numpy stays below 2, cv_bridge is built against 1.26

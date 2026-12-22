@@ -41,8 +41,11 @@
         <joint name="jaw2" value="0.015"/>
     </group_state>
     <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
-    <end_effector name="gripper" parent_link="Link_6_1" group="gripper"/>
+    <end_effector name="gripper" parent_link="Link_6_1" group="gripper" parent_group="arctos_arm"/>
     <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    <!-- Adjacent: naturally connected links should not trigger collisions -->
+    <!-- Never: getting rid of improbable collisions reduces planning time ("improbable": deduced from random sampling) -->
+    
     <disable_collisions link1="Gripper_1" link2="Left_jaw_1" reason="Adjacent"/>
     <disable_collisions link1="Gripper_1" link2="Link_3_1" reason="Never"/>
     <disable_collisions link1="Gripper_1" link2="Link_5_1" reason="Never"/>

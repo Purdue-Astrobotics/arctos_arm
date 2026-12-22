@@ -32,10 +32,6 @@ robot_description = ParameterValue(Command([
     ' controllers_yaml:=', controllers_yaml,
 ]), value_type=str)
 
-# Figure eight over the table, gripper pointing down (same values as the demo)
-FIGURE_EIGHT_CENTER = [0.000, -0.209, 0.238]
-GRIPPER_DOWN = [0.343, 0.000, 0.000, 0.939]
-
 # So Gazebo can find the robot's mesh files:
 description_share = get_package_share_directory('arctos_description')
 set_gz_path = SetEnvironmentVariable(
@@ -43,6 +39,9 @@ set_gz_path = SetEnvironmentVariable(
     os.path.dirname(description_share) + os.pathsep
     + os.environ.get('GZ_SIM_RESOURCE_PATH', ''))
 
+'''
+Launch Description:
+'''
 def generate_launch_description():
     control_share = get_package_share_directory('arctos_control')
     use_sim_time = {'use_sim_time': True}
@@ -76,7 +75,7 @@ def generate_launch_description():
         package='ros_gz_bridge', executable='parameter_bridge',
         arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'])
 
-    # One-shot processes: spawn the arm, then the two controllers
+    # One-shot processes: spawn the arm, then the controllers
     spawn = Node(
         package='ros_gz_sim', executable='create',
         arguments=['-topic', 'robot_description', '-name', 'arctos'])
@@ -85,7 +84,7 @@ def generate_launch_description():
                arguments=['joint_state_broadcaster'])
     
     arm = Node(package='controller_manager', executable='spawner',
-               arguments=['arctos_arm_controller'])
+               arguments=['arctos_arm_controller', 'gripper_controller'])
 
     # MoveIt planner
     move_group = Node(
@@ -123,16 +122,6 @@ def generate_launch_description():
                     {'servo_distance': 0.05,
                      'hysteresis': 0.15}], 
                     output='screen')
-    
-    # figure_eight = Node(
-    #     package='arctos_control', executable='figure_eight_publisher',
-    #     parameters=[use_sim_time, {
-    #         'center': FIGURE_EIGHT_CENTER,
-    #         'orientation': GRIPPER_DOWN,
-    #         'half_width': 0.10,
-    #         'max_speed': 0.04,
-    #     }],
-    #     output='screen')
 
     CIRCLE_CENTER = [0.000 - 0.08, -0.308, 0.344]
     CIRCLE_ORIENTATION = [0.050, 0.0, 0.0, 0.999]

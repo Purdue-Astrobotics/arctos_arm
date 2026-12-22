@@ -1,0 +1,4 @@
+{
+    "cmake.sourceDirectory": "/wsl.localhost/Ubuntu-26.04/home/mctum/Astro/arctos_arm/ros2_ws/src/arctos_moveit_config",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}
