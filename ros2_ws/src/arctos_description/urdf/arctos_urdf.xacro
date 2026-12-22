@@ -285,12 +285,18 @@
     <limit lower="-3.14" upper="3.14" effort="20" velocity="1.0"/>
   </joint>
 
+  <!-- Pick and place testing: 
+    limits changed to prevent jaws from getting stuck at 0.0 and 0.015;
+    in actual commands, the min and max are still 0.0 and 0.015, however -->
+
   <joint name="jaw1" type="prismatic">
     <origin xyz="0.007741 -0.039998 0.029551" rpy="0 0 0"/>
     <parent link="Gripper_1"/>
     <child link="Left_jaw_1"/>
     <axis xyz="-0.0 0.0 -1.0"/>
-    <limit upper="0.015" lower="0.0" effort="100" velocity="100"/>
+    
+    <!-- <limit upper="0.015" lower="0.0" effort="100" velocity="100"/> -->
+    <limit lower="-0.002" upper="0.017" effort="100" velocity="100"/>
   </joint>
 
   <joint name="jaw2" type="prismatic">
@@ -298,7 +304,9 @@
     <parent link="Gripper_1"/>
     <child link="Right_jaw_1"/>
     <axis xyz="0.0 -0.0 1.0"/>
-    <limit upper="0.015" lower="0.0" effort="100" velocity="100"/>
+
+    <!-- <limit upper="0.015" lower="0.0" effort="100" velocity="100"/> -->
+    <limit lower="-0.002" upper="0.017" effort="100" velocity="100"/>
   </joint>
 
 </robot>
