@@ -28,7 +28,7 @@ controllers_yaml = PathJoinSubstitution(
 
 robot_description = ParameterValue(Command([
     FindExecutable(name='xacro'), ' ',
-    PathJoinSubstitution([FindPackageShare('arctos_description'), 'urdf', 'arctos_urdf.xacro']),
+    PathJoinSubstitution([FindPackageShare('arctos_description'), 'urdf', 'arctos_scene.urdf.xacro']),
     ' controllers_yaml:=', controllers_yaml,
 ]), value_type=str)
 
@@ -51,7 +51,7 @@ def generate_launch_description():
     moveit_config = (
         MoveItConfigsBuilder('arctos_scene', package_name='arctos_moveit_config')
         .robot_description(
-            file_path=os.path.join(description_share, 'urdf', 'arctos_urdf.xacro'),
+            file_path=os.path.join(description_share, 'urdf', 'arctos_scene.urdf.xacro'),
             mappings={'controllers_yaml': os.path.join(
                 description_share, 'config', 'ros2_controllers.yaml')})
         .to_moveit_configs()
@@ -93,6 +93,7 @@ def generate_launch_description():
             moveit_config.to_dict(),
             use_sim_time,
             {
+                'capabilities': 'move_group/ExecuteTaskSolutionCapability', # for MTC compatability
                 'publish_robot_description_semantic': True,
                 'publish_planning_scene': True,
                 'publish_geometry_updates': True,

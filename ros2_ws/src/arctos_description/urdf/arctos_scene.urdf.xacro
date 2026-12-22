@@ -33,8 +33,9 @@
 </xacro:apriltag>
 
 <!-- Eye-in-hand camera on the +X side of the gripper body, looking along the jaws (-Y of Gripper_1) -->
-<xacro:camera name="camera" parent="Gripper_1">
+<!-- COMMENTED OUT FOR BASIC PICK AND PLACE DEMO -->
+<!-- <xacro:camera name="camera" parent="Gripper_1">
   <origin xyz="0.051 -0.03 0" rpy="0 0 ${-pi / 2}"/>
-</xacro:camera>
+</xacro:camera> -->
 
 </robot>
